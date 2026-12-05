@@ -212,6 +212,47 @@ html{-webkit-text-size-adjust:100%}
 </div></section>
 
 <style>
+#rsvp{position:relative;padding:clamp(110px,22vw,200px) max(6vw,18px) clamp(80px,14vw,140px);background:var(--ink);color:var(--paper);overflow:hidden}
+#rsvp .wm{position:absolute;width:min(140vw,1000px);left:50%;top:50%;translate:-50% -50%;color:var(--gold);opacity:.09;pointer-events:none}
+.q{font:italic 600 clamp(48px,13vw,140px)/.95 "Cormorant Garamond",serif;margin:12px 0 0;text-wrap:balance;position:relative}
+.q .goldtx{padding-right:.05em}
+.rs{max-width:520px;margin:44px auto 0;text-align:start;position:relative}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice button{min-height:96px;border-radius:14px;border:1.5px solid rgba(217,185,116,.45);background:transparent;color:inherit;font:italic 600 clamp(22px,5.6vw,28px)/1.1 "Cormorant Garamond",serif;cursor:pointer;padding:14px;transition:background .35s,border-color .35s,transform .35s,color .35s}
+.choice button small{display:block;font:700 11px/1.4 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;font-style:normal;opacity:.7;margin-top:6px}
+.choice button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1d2210;transform:translateY(-3px)}
+.fld{margin-top:22px}
+.fld label{display:block;font:700 11px/1 "Cormorant Garamond",serif;letter-spacing:.22em;text-transform:uppercase;color:#d9c48f;margin-bottom:8px}
+.fld input{width:100%;min-height:50px;padding:10px 2px;font:500 20px "Cormorant Garamond",serif;color:var(--paper);background:transparent;border:0;border-bottom:1.5px solid rgba(217,185,116,.45);border-radius:0}
+.fld input::placeholder{color:rgba(240,230,205,.4)}
+.fld input:focus{outline:none;border-bottom-color:var(--gold)}
+.step{display:flex;align-items:center;gap:18px}
+.step button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:none;color:var(--paper);font-size:24px;cursor:pointer}
+.step output{font:600 34px/1 "Cormorant Garamond",serif;min-width:2ch;text-align:center;font-variant-numeric:lining-nums tabular-nums}
+.gq[hidden]{display:none}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:30px;border-radius:40px;background:var(--gold);color:#1d2210;text-decoration:none;font:700 14px/1 "Cormorant Garamond",serif;letter-spacing:.18em;text-transform:uppercase;transition:opacity .3s}
+.send[aria-disabled=true]{opacity:.35;pointer-events:none}
+.send svg{width:20px;height:20px}
+.rnote{text-align:center;font-size:15px;opacity:.7;margin-top:12px}
+</style>
+<section id="rsvp">
+ <svg class="wm" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#khatam" x="-50" y="-50" width="100" height="100"/></svg>
+ <p class="caps up" style="color:#d9c48f">Kindly reply · RSVP</p>
+ <h2 class="q up">Will you be <span class="goldtx">joining</span> us?</h2>
+ <form class="rs up" id="rf">
+  <div class="choice" role="group" aria-label="Your reply">
+   <button type="button" data-a="yes" aria-pressed="false">Joyfully, yes<small>Insha Allah</small></button>
+   <button type="button" data-a="no" aria-pressed="false">Sadly, no<small>With our duas</small></button>
+  </div>
+  <div class="fld"><label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="Full name"></div>
+  <div class="fld gq" id="gq"><label>Guests attending, including you</label><div class="step"><button type="button" id="mn" aria-label="Fewer guests">−</button><output id="gc">2</output><button type="button" id="pl" aria-label="More guests">+</button></div></div>
+  <div class="fld"><label for="du">A dua or message for the couple (optional)</label><input id="du" placeholder="Barakallahu lakuma…"></div>
+  <a class="send" id="send" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span id="sendt">Choose your reply</span></a>
+  <p class="rnote">Your reply opens in WhatsApp, ready to send to the family.</p>
+ </form>
+</section>
+
+<style>
 #close{position:relative;padding:clamp(150px,30vw,260px) max(6vw,18px) 120px;overflow:hidden;background:linear-gradient(180deg,var(--bg),light-dark(#ece2cc,#151b0d))}
 .c-lans{position:absolute;top:0;left:0;right:0;height:0}
 .c-lans svg{position:absolute;top:0}
@@ -458,6 +499,30 @@ else {
  $$('.up').forEach(el => gsap.from(el, {y: 60, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 88%'}}));
 }
 
+
+/* ---------- Will you be joining us? ---------- */
+{
+ let ans = '', g = 2;
+ const btns = $$('.choice button'), nm = $('#nm'), du = $('#du'), send = $('#send'), gq = $('#gq'), gc = $('#gc'), st = $('#sendt');
+ function upd(){
+  const who = nm.value.trim(), dua = du.value.trim();
+  gq.hidden = ans === 'no';
+  if (!ans){ send.setAttribute('aria-disabled', 'true'); st.textContent = 'Choose your reply'; send.removeAttribute('href'); return; }
+  const name = who || 'A guest';
+  const msg = ans === 'yes'
+   ? `Assalamu Alaikum! ${name} will joyfully join the wedding of Shamil & Shada on Thursday, 31 December 2026 at 11:30 AM, Said Villa, Kuttiady. Guests attending: ${g}.${dua ? '\nDua for the couple: ' + dua : ''}`
+   : `Assalamu Alaikum! ${name} is sorry to miss the wedding of Shamil & Shada on 31 December 2026.${dua ? '\nDua for the couple: ' + dua : ' May Allah bless you both with a lifetime of barakah.'}`;
+  send.href = 'https://wa.me/919947884417?text=' + encodeURIComponent(msg);
+  send.setAttribute('aria-disabled', 'false');
+  st.textContent = ans === 'yes' ? 'Send my RSVP on WhatsApp' : 'Send my regrets on WhatsApp';
+ }
+ btns.forEach(b => b.addEventListener('click', () => { ans = b.dataset.a; btns.forEach(x => x.setAttribute('aria-pressed', x === b)); upd(); }));
+ $('#mn').addEventListener('click', () => { g = Math.max(1, g - 1); gc.textContent = g; upd(); });
+ $('#pl').addEventListener('click', () => { g = Math.min(20, g + 1); gc.textContent = g; upd(); });
+ nm.addEventListener('input', upd); du.addEventListener('input', upd);
+ $('#rf').addEventListener('submit', e => e.preventDefault());
+ upd();
+}
 /* ---------- Open ---------- */
 $('#open').addEventListener('click', () => {
  play(); syncMus();
