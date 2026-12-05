@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shamil & Shada Wedding</title>
+<link rel="preload" href="song.mp3" as="audio" type="audio/mpeg">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cinematic and tender — a brand-film website for one wedding, Nike-scale type with nikah grace.
@@ -284,7 +285,7 @@ footer{padding:40px 16px 90px;font-size:14px;color:var(--soft)}
 <script>
 {
 // To use your own song instead of the composed melody, set SONG to an mp3 file path or data: URI.
-const SONG = '';
+const SONG = 'song.mp3'; // "Sherin Is Back" from 0:13, looped
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Music: an original Arabic wedding piece in maqam Hijaz — oud, darbuka (maqsoum), riq ---------- */
 let ctx = null, out, wet, playing = false, timer = null, nextT = 0, bar = 0, audioEl = null, noise = null;
@@ -356,7 +357,7 @@ function sched(t){
 function tick(){ while (nextT < ctx.currentTime + .6){ sched(nextT); nextT += BEAT * 4; } }
 function play(){
  try{
-  if (SONG){ audioEl = audioEl || Object.assign(new Audio(SONG), {loop:true}); audioEl.play().catch(()=>{}); playing = true; return; }
+  if (SONG){ audioEl = audioEl || Object.assign(new Audio(SONG), {loop:true, preload:'auto'}); audioEl.volume = 1; audioEl.play().catch(() => { playing = false; syncMus(); }); playing = true; return; }
   if (!ctx) init(); ctx.resume(); nextT = ctx.currentTime + .1;
   out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(out.gain.value, ctx.currentTime); out.gain.linearRampToValueAtTime(.85, ctx.currentTime + 1.5);
   tick(); clearInterval(timer); timer = setInterval(tick, 150); playing = true;
