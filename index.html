@@ -144,18 +144,29 @@ button{font:inherit;color:inherit}
 
 <style>
 #bar{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:0 16px max(14px,env(safe-area-inset-bottom))}
-#next{width:min(100%,520px);min-height:64px;border-radius:34px;border:0;background:linear-gradient(180deg,#3d4a20,#2c3616);color:#fbf3df;font:700 21px/1.1 "Cormorant Garamond",serif;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(20,25,5,.7),inset 0 1px 0 rgba(255,255,255,.15);position:relative;overflow:hidden}
-#next::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,236,180,.35) 50%,transparent 70%);translate:-100% 0;animation:shine 3.2s ease-in-out infinite}
+#next{--c1:#3d4a20;--c2:#2c3616;width:min(100%,520px);min-height:66px;border-radius:34px;border:0;background:linear-gradient(180deg,var(--c1),var(--c2));color:#fbf3df;font:700 21px/1.1 "Cormorant Garamond",serif;display:inline-flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(20,25,5,.7),inset 0 1px 0 rgba(255,255,255,.18);position:relative;overflow:hidden;transition:--c1 .6s,--c2 .6s,transform .15s;padding:0 22px}
+@property --c1{syntax:"<color>";inherits:false;initial-value:#3d4a20}@property --c2{syntax:"<color>";inherits:false;initial-value:#2c3616}
+#next::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,236,180,.35) 50%,transparent 70%);translate:-100% 0;animation:shine 3.2s ease-in-out infinite;pointer-events:none}
 @keyframes shine{60%,100%{translate:100% 0}}
-#next b{color:var(--gold2);font-size:24px}
-#next:active{transform:scale(.97)}
+#next:active{transform:scale(.96)}
+#next .fill{position:absolute;inset:0;background:linear-gradient(90deg,rgba(217,185,116,.55),rgba(240,214,150,.75));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+#next .ico{position:relative;width:34px;height:34px;border-radius:50%;background:rgba(255,246,220,.16);display:grid;place-items:center;flex:none}
+#next .ico svg{width:22px;height:22px;color:#f3dfa4}
+#next .lab{position:relative;height:1.2em;overflow:hidden;display:block;text-align:left}
+#next .lab span{display:block;white-space:nowrap}
+#next .arr{position:relative;color:#f3dfa4;font-size:26px;line-height:1;flex:none}
+#next.busy .arr{opacity:0}
+.rip{position:absolute;border-radius:50%;background:rgba(255,236,180,.55);width:20px;height:20px;translate:-50% -50%;pointer-events:none}
+#nudge{position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 82px);translate:-50% 0;z-index:11;background:var(--paper);color:var(--ink);font-size:18px;font-weight:700;padding:8px 16px;border-radius:18px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);opacity:0;pointer-events:none;white-space:nowrap}
+#nudge::after{content:"";position:absolute;left:50%;bottom:-7px;translate:-50% 0;border:8px solid transparent;border-bottom:0;border-top-color:var(--paper)}
 #hint{position:absolute;z-index:8;pointer-events:none;translate:-50% -100%;opacity:0;display:flex;flex-direction:column;align-items:center}
 #hint span{background:var(--ink);color:#fbf3df;font-size:17px;font-weight:700;padding:6px 14px;border-radius:20px;white-space:nowrap}
 #hint svg{width:44px;height:44px;animation:poke 1.2s ease-in-out infinite;margin-top:2px}
 @keyframes poke{50%{transform:translateY(10px)}}
 </style>
  <div id="hint"><span>Tap here</span><svg viewBox="0 0 48 48"><path d="M20 8a3 3 0 0 1 6 0v14l9 2a4 4 0 0 1 3 5l-3 11a5 5 0 0 1-5 4H21a5 5 0 0 1-4-2l-7-9a3 3 0 0 1 4-4l6 5Z" fill="#fbf3df" stroke="#33401b" stroke-width="2.2" stroke-linejoin="round" transform="rotate(180 24 26)"/></svg></div>
- <footer id="bar"><button id="next"><span id="nextl">When is the wedding?</span><b>→</b></button></footer>
+ <div id="nudge">Tap here to continue ↓</div>
+ <footer id="bar"><button id="next"><span class="fill"></span><span class="ico" id="nico"></span><span class="lab"><span id="nextl">When is the wedding?</span></span><b class="arr">→</b></button></footer>
 </main>
 
 <style>
@@ -216,7 +227,7 @@ $('#lans').innerHTML = Array.from({length: 12}, () => '<svg viewBox="0 0 40 70">
 $('#car').innerHTML = `<svg viewBox="0 0 200 100"><ellipse cx="100" cy="92" rx="88" ry="6" fill="rgba(30,30,10,.25)"/>
 <path d="M14 70c0-14 8-20 22-22l26-4 22-20c4-4 9-6 15-6h38c7 0 12 3 16 8l14 18 22 4c10 2 17 9 17 20v6c0 4-3 6-6 6H20c-4 0-6-3-6-6Z" fill="#f7f2e6" stroke="#4a4630" stroke-width="2"/>
 <path d="M70 44l18-16c3-3 7-4 11-4h16v20Z" fill="#a9c3c8" stroke="#4a4630" stroke-width="1.6"/><path d="M121 24h16c5 0 9 2 12 6l11 14h-39Z" fill="#a9c3c8" stroke="#4a4630" stroke-width="1.6"/>
-<path d="M14 72h174" stroke="#c9b27a" stroke-width="3"/><rect x="176" y="58" width="10" height="7" rx="2" fill="#fff3c4" stroke="#4a4630"/>
+<path class="beam" d="M186 60L320 40V86Z" fill="url(#glow)" opacity="0"/><path d="M14 72h174" stroke="#c9b27a" stroke-width="3"/><rect x="176" y="58" width="10" height="7" rx="2" fill="#fff3c4" stroke="#4a4630"/>
 <g>${[30,40,50,60,150,160,170].map((x,k)=>`<circle cx="${x}" cy="${50+Math.abs(k-3)*0}" r="4.5" fill="${k%2?'#fbf3e2':'#e9b44c'}" stroke="#c9a256" stroke-width=".8"/>`).join('')}</g>
 <path d="M88 24c8-8 30-8 38 0" fill="none" stroke="#e9b44c" stroke-width="3" stroke-dasharray="3 3"/>
 ${[52,150].map(cx=>`<g class="wheel" data-cx="${cx}"><circle cx="${cx}" cy="78" r="15" fill="#2f2c22"/><circle cx="${cx}" cy="78" r="7" fill="#d9d2bd"/><path d="M${cx-7} 78h14M${cx} 71v14" stroke="#7a7360" stroke-width="2"/></g>`).join('')}</svg>`;
@@ -321,9 +332,10 @@ function drawFx(){
  cx.clearRect(0, 0, innerWidth, innerHeight);
  P = P.filter(p => p.life-- > 0 && p.y < innerHeight + 40);
  for (const p of P){
-  p.vy += p.kind === 'fw' ? .05 : .16; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+  p.vy += p.kind === 'fw' ? .05 : p.kind === 'dust' ? -.02 : .16; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
   cx.globalAlpha = Math.min(1, p.life / 40);
   if (p.kind === 'fw'){ cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill(); }
+  else if (p.kind === 'dust'){ p.s += .35; cx.fillStyle = 'rgba(214,200,164,.6)'; cx.beginPath(); cx.arc(p.x, p.y, p.s, 0, 7); cx.fill(); }
   else { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.beginPath(); cx.ellipse(0, 0, p.s * .45, p.s, 0, 0, 7); cx.fill(); cx.restore(); }
  }
  cx.globalAlpha = 1;
@@ -354,11 +366,59 @@ function speak(){ if (!('speechSynthesis' in window)) return; speechSynthesis.ca
  speechSynthesis.speak(u); }
 $('#say').addEventListener('click', speak);
 
+
+/* ---------- The guiding button ---------- */
+const NB = $('#next'), BI = {
+ car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 15v-3l2-5h10l3 4h2a1 1 0 0 1 1 1v3"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M9 16h6"/></svg>',
+ gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7C9 2 5 4 8 7m4 0c3-5 7-3 4 0"/></svg>',
+ lamp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3Z"/></svg>',
+ heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg>',
+ again: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>',
+ wheel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/></svg>'
+};
+const THEME = {car: ['#3d4a20', '#2c3616'], gift: ['#b48a3e', '#8a6626'], lamp: ['#a8613f', '#7c4329'], heart: ['#7d8b58', '#56632f'], again: ['#3b3157', '#1c2340']};
+function btnKind(){ const t = S[i].task; if (t && !done[t]) return t === 'gift' ? 'gift' : 'lamp'; if (i === N - 2) return 'heart'; if (i === N - 1) return 'again'; return 'car'; }
+let curLabel = $('#nextl').textContent;
+function setBtn(force){
+ const k = btnKind(), label = S[i].next();
+ NB.style.setProperty('--c1', THEME[k][0]); NB.style.setProperty('--c2', THEME[k][1]);
+ const ico = $('#nico'); if (ico.dataset.k !== k || force){ ico.dataset.k = k; ico.innerHTML = BI[k]; gsap.fromTo(ico, {scale: .4, rotation: -90}, {scale: 1, rotation: 0, duration: .6, ease: 'back.out(2.4)'}); }
+ if (label === curLabel && !force) return; curLabel = label;
+ const lab = $('#nextl'); gsap.killTweensOf(lab);
+ gsap.to(lab, {yPercent: -110, opacity: 0, duration: .22, ease: 'power2.in', onComplete: () => { lab.textContent = label; gsap.fromTo(lab, {yPercent: 110, opacity: 0}, {yPercent: 0, opacity: 1, duration: .4, ease: 'power3.out'}); }});
+ gsap.fromTo(NB, {scale: 1}, {scale: 1.05, duration: .18, yoyo: true, repeat: 1, ease: 'power1.inOut'});
+}
+function driving(on){
+ NB.classList.toggle('busy', on);
+ if (on){ $('#nico').innerHTML = BI.wheel; $('#nico').dataset.k = 'wheel'; gsap.to('#nico svg', {rotation: 720, duration: 1.6, ease: 'power2.inOut'});
+  const lab = $('#nextl'); gsap.killTweensOf(lab); gsap.set(lab, {yPercent: 0, opacity: 1}); lab.textContent = 'On the way…'; curLabel = 'On the way…';
+  gsap.fromTo('#next .fill', {scaleX: 0, opacity: 1}, {scaleX: 1, duration: 1.6, ease: 'power3.inOut'}); }
+ else gsap.to('#next .fill', {opacity: 0, duration: .4, onComplete: () => gsap.set('#next .fill', {scaleX: 0, opacity: 1})});
+}
+function horn(){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t = actx.currentTime;
+ [0, .16].forEach(d => { const o = actx.createOscillator(), o2 = actx.createOscillator(), f = actx.createBiquadFilter(), g = actx.createGain();
+  o.type = o2.type = 'square'; o.frequency.value = 415; o2.frequency.value = 523; f.type = 'lowpass'; f.frequency.value = 1400;
+  o.connect(f); o2.connect(f); f.connect(g); g.connect(actx.destination);
+  g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.05, t + d + .01); g.gain.setValueAtTime(.05, t + d + .1); g.gain.linearRampToValueAtTime(0, t + d + .13);
+  [o, o2].forEach(x => { x.start(t + d); x.stop(t + d + .15); }); }); } catch(e){}
+ gsap.fromTo('#car .beam', {opacity: 0}, {opacity: .9, duration: .1, yoyo: true, repeat: 3});
+ gsap.fromTo('#car', {rotation: 0}, {rotation: -2, duration: .08, yoyo: true, repeat: 3, transformOrigin: '30% 100%'});
+}
+function dust(){ const r = $('#car').getBoundingClientRect(); for (let k = 0; k < 14; k++) setTimeout(() => P.push({x: r.left + 8, y: r.bottom - 14, vx: -1 - Math.random() * 2, vy: -.4 - Math.random() * .6, r: 0, vr: 0, s: 4 + Math.random() * 4, life: 50, kind: 'dust'}), k * 70); }
+function ripple(e){ const b = NB.getBoundingClientRect(), d = document.createElement('span'); d.className = 'rip';
+ d.style.left = ((e.clientX || b.left + b.width / 2) - b.left) + 'px'; d.style.top = ((e.clientY || b.top + b.height / 2) - b.top) + 'px'; NB.appendChild(d);
+ gsap.fromTo(d, {scale: 0, opacity: 1}, {scale: 30, opacity: 0, duration: .8, ease: 'power2.out', onComplete: () => d.remove()}); }
+let nudgeT = null;
+function idle(){ clearTimeout(nudgeT); gsap.to('#nudge', {opacity: 0, y: 6, duration: .2}); gsap.killTweensOf(NB, 'y');
+ gsap.set(NB, {y: 0}); nudgeT = setTimeout(() => { if (busy) return idle(); gsap.fromTo('#nudge', {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .5, ease: 'back.out(2)'});
+  gsap.to(NB, {y: -8, duration: .35, yoyo: true, repeat: 5, ease: 'power1.inOut'}); }, 6500); }
+addEventListener('pointerdown', idle, {passive: true});
+let queued = null;
 /* ---------- Panel + navigation ---------- */
 let i = 0, busy = false;
 const panel = $('#panel'), hint = $('#hint');
 function fill(){
- panel.innerHTML = S[i].html(); $('#nextl').textContent = S[i].next();
+ panel.innerHTML = S[i].html(); setBtn();
  $$('#dots span').forEach((d, k) => { d.classList.toggle('on', k <= i); d.classList.toggle('cur', k === i); });
  $$('#dots i').forEach((d, k) => d.classList.toggle('on', k < i));
  $('#stepl').textContent = `Step ${i + 1} of ${N}`; $('#back').hidden = i === 0;
@@ -368,32 +428,32 @@ function enter(){ return gsap.fromTo('#panel .ln', {y: 28, opacity: 0}, {y: 0, o
 function leave(){ return gsap.to('#panel .ln', {y: -18, opacity: 0, stagger: .03, duration: .28, ease: 'power2.in'}); }
 function showHint(){
  const id = {gift: '#o-gift', house: '#o-house'}[S[i].task]; $$('.obj').forEach(o => o.classList.remove('pulse'));
- if (!id || done[S[i].task]) { gsap.to(hint, {opacity: 0, duration: .2}); return; }
- const o = $(id), r = o.getBoundingClientRect(); o.classList.add('pulse');
+ if (!id || done[S[i].task]) { gsap.killTweensOf(hint); gsap.to(hint, {opacity: 0, duration: .2}); return; }
+ const o = $(id), r = o.getBoundingClientRect(); o.classList.add('pulse'); gsap.killTweensOf(hint);
  gsap.set(hint, {left: r.left + r.width / 2, top: r.top - 4}); gsap.fromTo(hint, {opacity: 0, y: -10}, {opacity: 1, y: 0, duration: .5, delay: .2});
 }
 function go(n){
- if (busy || n < 0 || n >= N) return; busy = true; speechSynthesis && speechSynthesis.cancel();
+ if (n < 0 || n >= N) return; if (busy){ queued = () => go(n); return; } busy = true; if (n > i){ horn(); dust(); } driving(true); speechSynthesis && speechSynthesis.cancel();
  const fwd = n > i; chime(fwd); if (navigator.vibrate) navigator.vibrate(12);
  gsap.to(hint, {opacity: 0, duration: .2}); $$('.obj').forEach(o => o.classList.remove('pulse'));
- const tl = gsap.timeline({onComplete: () => { busy = false; showHint(); }});
+ const tl = gsap.timeline({onComplete: () => { busy = false; driving(false); setBtn(true); showHint(); idle(); runQueued(); } });
  tl.add(leave())
   .to(cam, {v: CAM[Math.min(n, 3)] + (n === 4 ? .85 : 0), duration: reduce ? .01 : 1.6, ease: 'power3.inOut'}, '<.1')
   .to('#sky', {'--a': SKY[n][0], '--b': SKY[n][1], duration: 1.6}, '<')
-  .to('#sun', {left: SUN[n][0] + '%', top: SUN[n][1] + '%', background: n === 4 ? 'radial-gradient(circle,#fdf6e0 0 26%,rgba(255,246,214,.35) 40%,rgba(255,240,200,0) 66%)' : 'radial-gradient(circle,#fff6d8 0 30%,rgba(255,230,160,.55) 45%,rgba(255,220,150,0) 70%)', duration: 1.6}, '<')
+  .to('#sun', {left: SUN[n][0] + '%', top: SUN[n][1] + '%', duration: 1.6}, '<')
   .to('#stars', {opacity: n === 4 ? 1 : 0, duration: 1.2}, '<.3')
   .to('#clouds', {opacity: n === 4 ? .15 : .85, duration: 1.2}, '<')
-  .to(['#L-hills', '#L-far', '#L-palm', '#road', '#L-near'], {filter: n === 4 ? 'brightness(.55) saturate(.8)' : 'brightness(1) saturate(1)', duration: 1.4}, '<')
+  .to(['#L-hills', '#L-far', '#L-palm', '#road', '#L-near'], {filter: n === 4 ? 'brightness(0.55)' : 'brightness(1)', duration: 1.4}, '<')
   .add(() => { i = n; $('#app').classList.toggle('night', n === 4); fill(); lanterns(n === 4); fireworks(n === 4); if (n === 4 && !reduce) burst(innerWidth / 2, innerHeight * .4, 70, 'petal'); })
   .add(enter());
  const tgt = {1: '#o-gift', 2: '#o-house', 3: '#o-post', 0: '#o-arch'}[n];
  if (tgt) tl.fromTo(tgt, {scale: .7, y: 30}, {scale: 1, y: 0, duration: .8, ease: 'back.out(2)'}, 1.1);
 }
 function reveal(task){
- if (done[task] || busy) return; busy = true; done[task] = true; chime(true); if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
- gsap.to(hint, {opacity: 0, duration: .2}); $$('.obj').forEach(o => o.classList.remove('pulse'));
+ if (done[task]) return; if (busy){ queued = () => reveal(task); return; } busy = true; done[task] = true; chime(true); if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+ gsap.killTweensOf(hint); gsap.to(hint, {opacity: 0, duration: .2}); $$('.obj').forEach(o => o.classList.remove('pulse'));
  const o = $(task === 'gift' ? '#o-gift' : '#o-house'), r = o.getBoundingClientRect();
- const tl = gsap.timeline({onComplete: () => busy = false});
+ const tl = gsap.timeline({onComplete: () => { busy = false; setBtn(); idle(); runQueued(); } });
  if (task === 'gift'){
   tl.to('#o-gift', {rotation: -6, yoyo: true, repeat: 3, duration: .08, transformOrigin: '50% 100%'})
     .to('#lid', {y: -60, rotation: -24, opacity: 0, duration: .7, ease: 'power2.out', transformOrigin: '50% 50%'})
@@ -407,7 +467,9 @@ function reveal(task){
  }
  tl.add(leave(), '<.2').add(() => fill()).add(enter());
 }
-$('#next').addEventListener('click', () => { const t = S[i].task; if (t && !done[t]) return reveal(t); if (i === N - 1) return restart(); go(i + 1); });
+function nextAction(){ const t = S[i].task; if (t && !done[t]) return reveal(t); if (i === N - 1) return restart(); go(i + 1); }
+function runQueued(){ if (!queued) return; const q = queued; queued = null; setTimeout(() => q === 'next' ? nextAction() : q(), 120); }
+$('#next').addEventListener('click', e => { ripple(e); if (navigator.vibrate) navigator.vibrate(10); if (busy){ queued = 'next'; return; } nextAction(); });
 $('#back').addEventListener('click', () => go(i - 1));
 $('#o-gift').addEventListener('click', () => { if (i === 1) reveal('gift'); });
 $('#o-house').addEventListener('click', () => { if (i === 2) reveal('house'); });
@@ -437,6 +499,7 @@ function bindRsvp(){
 /* ---------- Start ---------- */
 fill(); gsap.set('#panel .ln', {opacity: 0});
 gsap.set('#sky', {'--a': SKY[0][0], '--b': SKY[0][1]});
+gsap.set(['#L-hills', '#L-far', '#L-palm', '#road', '#L-near'], {filter: 'brightness(1)'});
 $('#open').addEventListener('click', () => {
  setMusic(true);
  try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().catch(() => {}); } catch(e){}
