@@ -283,7 +283,7 @@ html{-webkit-text-size-adjust:100%}
 </div></section>
 
 <style>
-#rsvp{position:relative;padding:clamp(110px,22vw,200px) max(6vw,18px) clamp(80px,14vw,140px);background:var(--ink);color:var(--paper);overflow:hidden}
+#rsvp{--ink:#2f3a18;--paper:#fbf6ec;--line:#5b6640;color-scheme:dark;position:relative;padding:clamp(110px,22vw,200px) max(6vw,18px) clamp(80px,14vw,140px);background:var(--ink);color:var(--paper);overflow:hidden}
 #rsvp .wm{position:absolute;width:min(140vw,1000px);left:50%;top:50%;translate:-50% -50%;color:var(--gold);opacity:.09;pointer-events:none}
 .q{font:italic 600 clamp(48px,13vw,140px)/.95 "Cormorant Garamond",serif;margin:12px 0 0;text-wrap:balance;position:relative}
 .q .goldtx{padding-right:.05em}
@@ -610,7 +610,13 @@ const RSVP_URL = 'https://script.google.com/macros/s/AKfycbwO3KJA26jj1_epJtE3mCu
   const people = ans === 'yes' ? g : 0;
   let prev = ''; try { prev = (JSON.parse(localStorage.getItem('rsvp-saved') || 'null') || {}).name || ''; } catch(e){}
   try {
-   await fetch(RSVP_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({name, reply: ans, people, device: dev, prev})});
+   const body = new URLSearchParams({name, reply: ans, people, device: dev, prev});
+   // sendBeacon hands the reply to the browser and returns at once; it is delivered even if the page closes
+   let queued = false; try { queued = navigator.sendBeacon && navigator.sendBeacon(RSVP_URL, body); } catch(e){}
+   if (queued) await new Promise(r => setTimeout(r, 700));
+   else { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+    try { await fetch(RSVP_URL, {method: 'POST', mode: 'no-cors', body, signal: ctl.signal}); }
+    catch(e){ if (e.name !== 'AbortError') throw e; } finally { clearTimeout(t); } }
    try { localStorage.setItem('rsvp-saved', JSON.stringify({name, reply: ans, people})); } catch(e){}
    showDone(name, ans, people);
    if (window.gsap) gsap.from('#done', {y: 30, opacity: 0, duration: .7, ease: 'power3.out'});
