@@ -189,7 +189,7 @@ html{-webkit-text-size-adjust:100%}
 </section>
 
 <style>
-#date .stage{background:var(--paper)}
+#date .stage{background:var(--paper);height:auto;min-height:0;padding:clamp(80px,16vw,140px) 0}
 .d-wrap{position:relative;z-index:2;width:min(94vw,1000px)}
 .d-mon,.d-yr{font:italic 600 clamp(36px,10vw,110px)/1 "Cormorant Garamond",serif;margin:0}
 .d-mon{text-align:left}.d-yr{text-align:right;color:var(--soft)}
@@ -509,15 +509,6 @@ else {
  // VERSE: words light up as you read
  [[vw2, '#vt'], [dw, '#dua']].forEach(([ws, el]) => gsap.to(ws, {opacity: 1, stagger: .1, ease: 'none', scrollTrigger: {trigger: el, start: 'top 82%', end: 'bottom 45%', scrub: .5}}));
  gsap.fromTo('.verse .wm', {rotate: -30, scale: .7}, {rotate: 40, scale: 1.1, ease: 'none', scrollTrigger: {trigger: '.verse', start: 'top bottom', end: 'bottom top', scrub: .5}});
-
- // DATE: the 31 lands
- const d = gsap.timeline({scrollTrigger: {trigger: '#date', start: 'top top', end: '+=120%', scrub: .5, pin: true, anticipatePin: 1}});
- d.fromTo('.d-31', {scale: 3.4, opacity: 0}, {scale: 1, opacity: 1, duration: 1.4, ease: 'power2.out'})
-  .fromTo('.d-mon', {xPercent: -110, opacity: 0}, {xPercent: 0, opacity: 1, duration: 1}, .8)
-  .fromTo('.d-yr', {xPercent: 110, opacity: 0}, {xPercent: 0, opacity: 1, duration: 1}, .8)
-  .fromTo('.d-meta > *', {y: 40, opacity: 0}, {y: 0, opacity: 1, stagger: .15, duration: .6}, 1.6)
-  .fromTo('.d-cd > div', {y: 40, opacity: 0}, {y: 0, opacity: 1, stagger: .1, duration: .6}, 2)
-  .fromTo('.d-ring', {rotate: 0, scale: .6}, {rotate: 90, scale: 1, duration: 2.6, ease: 'none'}, 0);
 
  // JOURNEY: scroll down, travel sideways
  const track = $('.track'), dist = () => track.scrollWidth - innerWidth;
