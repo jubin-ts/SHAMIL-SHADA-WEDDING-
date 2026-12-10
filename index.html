@@ -149,25 +149,6 @@ html{-webkit-text-size-adjust:100%}
 .row span.o{color:transparent;-webkit-text-stroke:1.2px var(--gold)}
 .row .dot{color:var(--gold)}
 </style>
-<style>
-#glance{padding:clamp(56px,10vw,100px) max(5vw,16px);background:var(--paper)}
-#glance h2{font:italic 600 clamp(34px,8vw,56px)/1.05 "Cormorant Garamond",serif;margin:6px 0 26px}
-.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:880px;margin:0 auto}
-.gl div{border:1px solid var(--line);border-radius:14px;padding:20px 18px;background:var(--bg);text-align:center}
-.gl svg{width:30px;height:30px;color:var(--gold)}
-.gl small{display:block;font:700 13px/1 "Cormorant Garamond",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:8px 0 6px}
-.gl b{display:block;font-size:22px;line-height:1.25}
-.gl span{display:block;font-size:18px;color:var(--soft)}
-.gl .btn{margin-top:14px;font-size:14px}
-</style>
-<section id="glance">
- <div class="gl">
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><small>When</small><b>Thursday, 31 December 2026</b><span>at 11:30 in the morning</span><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20of%20Shamil%20%26%20Shada&dates=20261231T060000Z/20261231T090000Z&location=Said%20Villa%2C%20Kuttiady%2C%20Calicut" target="_blank" rel="noopener">Save the date</a></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.6"/></svg><small>Where</small><b>Said Villa</b><span>Kuttiady, Calicut</span><a class="btn fill" href="https://maps.app.goo.gl/WfppECDQKGPRKgPe6" target="_blank" rel="noopener">Get directions</a></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="m8 12 3 3 9-9"/></svg><small>Your reply</small><b>Will you be joining us?</b><span>Takes 30 seconds on WhatsApp</span><a class="btn" href="#rsvp" data-jump>Reply now</a></div>
- </div>
-</section>
-
 <section class="marq" aria-label="The wedding of Said Muhammad Shamil and Fathimath Shada">
  <div class="row r1" aria-hidden="true"></div>
  <div class="row r2" aria-hidden="true" style="margin-top:.12em"></div>
@@ -219,7 +200,7 @@ html{-webkit-text-size-adjust:100%}
 .j-far{position:absolute;left:0;bottom:24%;height:24%;width:300vw;background-repeat:repeat-x;background-size:auto 100%;opacity:.45}
 .track{position:absolute;inset:0;display:flex;width:max-content;will-change:transform}
 .panel{position:relative;width:100vw;height:100%;flex:none;display:grid;place-items:center;padding:0 max(6vw,20px)}
-.road{position:absolute;left:0;bottom:6%;height:30%;width:400vw;pointer-events:none}
+.road{position:absolute;left:0;bottom:6%;height:30%;width:200vw;pointer-events:none}
 .j-big{font:italic 600 clamp(64px,17vw,200px)/.95 "Cormorant Garamond",serif;margin:0}
 .j-place{font:600 clamp(54px,14vw,170px)/1 "Cormorant Garamond",serif;margin:0;letter-spacing:-.01em}
 .j-ill{width:min(80vw,520px);height:auto;display:block;margin:0 auto}
@@ -235,8 +216,6 @@ html{-webkit-text-size-adjust:100%}
    <path class="j-trail" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M0 230C400 190 620 280 1000 230S1600 170 2000 230 2620 290 3000 228 3560 190 3880 214" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   </svg>
   <div class="panel"><div><p class="caps" style="color:var(--soft)">Join us on the way</p><p class="j-big">The road<br>to <span class="goldtx">forever</span></p><p class="caps" style="margin-top:24px">Keep scrolling down ↓</p></div></div>
-  <div class="panel"><div><svg class="j-ill" id="ill1" viewBox="0 0 560 260" aria-hidden="true"></svg><p class="j-place">Kuttiady</p><p class="caps" style="color:var(--soft)">Among the palms of Malabar</p></div></div>
-  <div class="panel"><div><svg class="j-ill" id="ill2" viewBox="0 0 640 200" aria-hidden="true"></svg><p class="j-place">Calicut</p><p class="caps" style="color:var(--soft)">By the lighthouse · Kerala</p></div></div>
   <div class="panel"><div class="vcard">
    <svg viewBox="0 0 220 120" style="width:200px;height:auto" aria-hidden="true"><path d="M0 116H220" stroke="var(--gold)"/><path d="M50 116V64L110 26l60 38v52Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><path d="M38 70 110 20l72 50" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><path d="M98 116V90a12 12 0 0 1 24 0v26" fill="none" stroke="var(--gold)" stroke-width="1.6"/><circle cx="110" cy="56" r="6" fill="none" stroke="var(--gold)" stroke-width="1.4"/><g fill="none" stroke="var(--ink)" stroke-width="1.2"><rect x="64" y="80" width="18" height="18"/><rect x="138" y="80" width="18" height="18"/></g></svg>
    <p class="caps" style="color:var(--soft);margin:10px 0 0">The venue</p>
@@ -431,8 +410,6 @@ $('#mid').style.backgroundImage = uri(SVG(560, 260, palms));
 $('#near').style.backgroundImage = uri(SVG(400, 120, bush));
 $('#pat').style.backgroundImage = uri(pat);
 $('#jfar').style.backgroundImage = uri(SVG(640, 200, skyline('#b9ad86')));
-$('#ill1').innerHTML = palms;
-$('#ill2').innerHTML = skyline('var(--sage)');
 
 /* ---------- Marquee rows ---------- */
 const chunk = (a, b) => `<span>${a}</span><span class="dot">·</span><span class="o">${b}</span><span class="dot">·</span>`;
@@ -516,9 +493,7 @@ else {
  j.to(track, {x: () => -dist(), ease: 'none', duration: 1}, 0)
   .to('.j-trail', {strokeDashoffset: 0, ease: 'none', duration: 1}, 0)
   .to('#jfar', {x: () => -dist() * .35, ease: 'none', duration: 1}, 0)
-  .fromTo('#ill1 > *', {y: 60, opacity: 0}, {y: 0, opacity: 1, stagger: {amount: .06}, duration: .08}, .16)
-  .fromTo('#ill2 > g > *', {y: 50, opacity: 0}, {y: 0, opacity: 1, stagger: {amount: .06}, duration: .08}, .46)
-  .fromTo('.vcard', {y: 80, rotate: 4, opacity: 0}, {y: 0, rotate: 0, opacity: 1, duration: .12}, .76);
+  .fromTo('.vcard', {y: 80, rotate: 4, opacity: 0}, {y: 0, rotate: 0, opacity: 1, duration: .25}, .6);
 
  // CLOSING: lanterns descend
  gsap.fromTo('.cl', {y: -260}, {y: 0, stagger: .12, ease: 'none', scrollTrigger: {trigger: '#close', start: 'top bottom', end: 'top 15%', scrub: .5}});
@@ -550,7 +525,7 @@ else {
  upd();
 }
 /* ---------- Guide: always says what is next ---------- */
-const G = [['#hero','The details'],['#glance','A few words for you'],['#verse','The date'],['#date','The way to the venue'],['#journey','Will you join us?'],['#rsvp','A final blessing'],['#close','Back to the top']];
+const G = [['#hero','A few words for you'],['#verse','The date'],['#date','The way to the venue'],['#journey','Will you join us?'],['#rsvp','A final blessing'],['#close','Back to the top']];
 let gi = 0;
 function pinEnd(id){ const st = window.ScrollTrigger && ScrollTrigger.getAll().find(t => t.pin && t.trigger && t.trigger.id === id); return st ? st.end - 4 : null; }
 function targetY(k){ const id = G[k][0].slice(1), el = $(G[k][0]), top = el.getBoundingClientRect().top + scrollY;
