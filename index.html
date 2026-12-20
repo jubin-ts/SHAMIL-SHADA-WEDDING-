@@ -27,8 +27,10 @@
    PICTURE: layered Malabar scene (mosque, palms, jasmine), lanterns, a gold road that draws itself across the screen.
    COLOUR and TYPE: ivory, olive, sage, antique gold; giant Cormorant italics, Pinyon Script names, Amiri Arabic.
    LAYOUT: full-bleed pinned scenes, a scroll-driven marquee, a horizontal journey, a quiet closing. */
-:root{color-scheme:light dark;--bg:light-dark(#f4eee2,#10140a);--paper:light-dark(#fbf6ec,#1c2214);--ink:light-dark(#36421c,#efe7d2);--soft:light-dark(#545d31,#c9cfae);--gold:light-dark(#a7823b,#d9b974);--sage:light-dark(#7d8b58,#5f6e3d);--line:light-dark(#dccdab,#434b2e)}
+:root{color-scheme:light dark;--bg:#f4eee2;--paper:#fbf6ec;--ink:#36421c;--soft:#545d31;--gold:#a7823b;--sage:#7d8b58;--line:#dccdab}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10140a;--paper:#1c2214;--ink:#efe7d2;--soft:#c9cfae;--gold:#d9b974;--sage:#5f6e3d;--line:#434b2e}:root:not([data-theme=light]) .sky{background:linear-gradient(180deg,#0d1208,#18200f 60%,#222b15)}:root:not([data-theme=light]) .pat{opacity:.25}:root:not([data-theme=light]) #journey .stage{background:linear-gradient(180deg,#121a0c,#1d2612)}:root:not([data-theme=light]) #close{background:linear-gradient(180deg,var(--bg),#151b0d)}}
+:root[data-theme=dark]{--bg:#10140a;--paper:#1c2214;--ink:#efe7d2;--soft:#c9cfae;--gold:#d9b974;--sage:#5f6e3d;--line:#434b2e}:root[data-theme=dark] .sky{background:linear-gradient(180deg,#0d1208,#18200f 60%,#222b15)}:root[data-theme=dark] .pat{opacity:.25}:root[data-theme=dark] #journey .stage{background:linear-gradient(180deg,#121a0c,#1d2612)}:root[data-theme=dark] #close{background:linear-gradient(180deg,var(--bg),#151b0d)}
 *{box-sizing:border-box;min-width:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;text-align:center}
@@ -127,6 +129,17 @@ html{-webkit-text-size-adjust:100%}
  </div>
  <p class="g-note"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Sound on for music</p>
 </div>
+<script>
+/* Backup for older phones: if the main script can't run, a tap still opens the envelope */
+(function(){
+  var g = document.getElementById('gate');
+  function backup(){ setTimeout(function(){
+    if (g.className.indexOf('open') === -1){ g.className += ' open'; document.body.className = document.body.className.replace('locked',''); setTimeout(function(){ g.style.display = 'none'; }, 2500); }
+  }, 600); }
+  document.getElementById('open').addEventListener('click', backup);
+  document.getElementById('env').addEventListener('click', backup);
+})();
+</script>
 
 <style>
 .topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);pointer-events:none;mix-blend-mode:normal}
@@ -164,8 +177,8 @@ html{-webkit-text-size-adjust:100%}
 <style>
 .stage{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center}
 .ly{position:absolute;left:-5%;right:-5%;bottom:0;background-repeat:repeat-x;background-position:50% 100%;background-size:auto 100%;will-change:transform}
-.sky{position:absolute;inset:0;background:linear-gradient(180deg,light-dark(#f6efe0,#0d1208),light-dark(#ece2cc,#18200f) 60%,light-dark(#e2d7bb,#222b15))}
-.pat{position:absolute;inset:0;opacity:light-dark(.55,.25);background-size:90px}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#f6efe0,#ece2cc 60%,#e2d7bb)}
+.pat{position:absolute;inset:0;opacity:.55;background-size:90px}
 .h-far{height:30%;opacity:.5}.h-mid{height:40%;opacity:.9}.h-near{height:17%}
 .h-moon{position:absolute;right:10%;top:13%;width:min(17vw,96px);color:var(--gold)}
 .h-arch{position:absolute;left:50%;top:9%;width:min(86vw,520px);height:78%;translate:-50% 0}
@@ -252,7 +265,7 @@ html{-webkit-text-size-adjust:100%}
 </div></section>
 
 <style>
-#journey .stage{display:block;background:linear-gradient(180deg,light-dark(#f2e6cf,#121a0c),light-dark(#ead6b4,#1d2612))}
+#journey .stage{display:block;background:linear-gradient(180deg,#f2e6cf,#ead6b4)}
 .j-far{position:absolute;left:0;bottom:24%;height:24%;width:300vw;background-repeat:repeat-x;background-size:auto 100%;opacity:.45}
 .track{position:absolute;inset:0;display:flex;width:max-content;will-change:transform}
 .panel{position:relative;width:100vw;height:100%;flex:none;display:grid;place-items:center;padding:0 max(6vw,20px)}
@@ -344,7 +357,7 @@ html{-webkit-text-size-adjust:100%}
 </section>
 
 <style>
-#close{position:relative;padding:clamp(150px,30vw,260px) max(6vw,18px) 120px;overflow:hidden;background:linear-gradient(180deg,var(--bg),light-dark(#ece2cc,#151b0d))}
+#close{position:relative;padding:clamp(150px,30vw,260px) max(6vw,18px) 120px;overflow:hidden;background:linear-gradient(180deg,var(--bg),#ece2cc)}
 .c-lans{position:absolute;top:0;left:0;right:0;height:0}
 .c-lans svg{position:absolute;top:0}
 #dua{font:italic 600 clamp(32px,8vw,66px)/1.2 "Cormorant Garamond",serif;text-wrap:balance;color:var(--gold);max-width:1000px;margin:0 auto}
